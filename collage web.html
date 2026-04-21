@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prince College – Department of Computer Science</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --gold:#C9A84C;--gold-light:#F0D080;--gold-dark:#8B6914;
+    --navy:#0A1628;--navy-mid:#12234A;--navy-light:#1E3566;
+    --cream:#FBF7EE;--cream-dark:#F0E8D0;
+    --teal:#1A8C7A;--teal-light:#26B89E;
+    --white:#FFFFFF;--text-dark:#1A1A2E;--text-muted:#6B7280;
+    --border:#E8DFC8;
+    --shadow:0 8px 32px rgba(10,22,40,0.15);
+    --shadow-gold:0 4px 20px rgba(201,168,76,0.3);
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text-dark);overflow-x:hidden}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:100;background:var(--navy);border-bottom:2px solid var(--gold)}
+  .nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;flex-wrap:wrap;gap:0}
+  .nav-logo{display:flex;align-items:center;gap:10px;padding:14px 0}
+  .nav-logo .emblem{width:38px;height:38px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:16px;color:var(--navy)}
+  .nav-logo span{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--white);letter-spacing:0.5px}
+  .nav-links{display:flex;flex-wrap:wrap;gap:0}
+  .nav-links a{display:block;padding:18px 14px;font-size:0.82rem;font-weight:500;color:rgba(255,255,255,0.7);text-decoration:none;letter-spacing:0.8px;text-transform:uppercase;border-bottom:3px solid transparent;transition:all 0.2s;cursor:pointer}
+  .nav-links a:hover,.nav-links a.active{color:var(--gold-light);border-bottom-color:var(--gold)}
+
+  /* PAGES */
+  .page{display:none;min-height:80vh;animation:fadeIn 0.4s ease}
+  .page.active{display:block}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+  /* HERO */
+  .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 50%,var(--navy-light) 100%);padding:80px 2rem;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 20% 50%,rgba(201,168,76,0.08) 0%,transparent 60%),radial-gradient(circle at 80% 20%,rgba(26,140,122,0.06) 0%,transparent 50%)}
+  .hero-grid{position:absolute;inset:0;opacity:0.03;background-image:linear-gradient(rgba(255,255,255,0.3) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.3) 1px,transparent 1px);background-size:40px 40px}
+  .hero-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.4);padding:6px 14px;border-radius:20px;margin-bottom:20px}
+  .hero-badge span{font-size:0.75rem;font-weight:600;color:var(--gold-light);letter-spacing:1px;text-transform:uppercase}
+  .hero h1{font-family:'Playfair Display',serif;font-size:3.2rem;font-weight:900;color:var(--white);line-height:1.1;margin-bottom:16px}
+  .hero h1 em{font-style:normal;color:var(--gold-light)}
+  .hero p{font-size:1rem;color:rgba(255,255,255,0.65);line-height:1.7;margin-bottom:28px}
+  .hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn-primary{background:var(--gold);color:var(--navy);padding:12px 26px;border-radius:6px;font-weight:600;font-size:0.9rem;text-decoration:none;border:none;cursor:pointer;transition:all 0.2s;letter-spacing:0.3px;font-family:'DM Sans',sans-serif}
+  .btn-primary:hover{background:var(--gold-light);transform:translateY(-1px);box-shadow:var(--shadow-gold)}
+  .btn-outline{background:transparent;color:var(--white);padding:11px 24px;border-radius:6px;font-weight:500;font-size:0.9rem;text-decoration:none;border:1.5px solid rgba(255,255,255,0.3);cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif}
+  .btn-outline:hover{border-color:var(--gold);color:var(--gold-light)}
+  .hero-stats{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .stat-item{text-align:center;padding:16px;background:rgba(255,255,255,0.04);border-radius:10px;border:1px solid rgba(201,168,76,0.15)}
+  .stat-num{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:var(--gold-light);display:block}
+  .stat-label{font-size:0.75rem;color:rgba(255,255,255,0.5);letter-spacing:0.5px;text-transform:uppercase;margin-top:4px;display:block}
+
+  /* SECTION */
+  .section{max-width:1100px;margin:0 auto;padding:60px 2rem}
+  .section-header{margin-bottom:40px}
+  .section-tag{font-size:0.72rem;font-weight:600;color:var(--teal);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+  .section-title{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--navy);line-height:1.2}
+  .divider{width:48px;height:3px;background:var(--gold);margin-top:12px;border-radius:2px}
+
+  /* CARDS */
+  .cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+  .card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:28px;transition:all 0.3s;position:relative;overflow:hidden}
+  .card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--gold),var(--teal-light));transform:scaleX(0);transform-origin:left;transition:transform 0.3s}
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--gold)}
+  .card:hover::before{transform:scaleX(1)}
+  .card-icon{width:50px;height:50px;border-radius:12px;background:linear-gradient(135deg,var(--navy),var(--navy-light));display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:22px}
+  .card h3{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:var(--navy);margin-bottom:8px}
+  .card p{font-size:0.88rem;color:var(--text-muted);line-height:1.6}
+  .card-badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;margin-top:14px}
+  .badge-ug{background:#EDF4FF;color:#1E3A8A}
+  .badge-pg{background:#F0FDF4;color:#166534}
+
+  /* PAGE HERO (inner) */
+  .page-hero{background:linear-gradient(135deg,var(--navy),var(--navy-mid));padding:50px 2rem;text-align:center}
+  .page-hero h2{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:900;color:var(--white);margin-bottom:8px}
+  .page-hero p{color:rgba(255,255,255,0.55);font-size:0.9rem}
+  .page-hero .breadcrumb{display:flex;align-items:center;justify-content:center;gap:8px;font-size:0.78rem;color:rgba(255,255,255,0.4);margin-bottom:16px}
+  .breadcrumb span{color:var(--gold)}
+
+  /* FACULTY */
+  .faculty-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+  .faculty-card{background:var(--white);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:all 0.3s}
+  .faculty-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .faculty-photo{height:180px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--navy),var(--navy-light));position:relative}
+  .faculty-avatar{width:90px;height:90px;border-radius:50%;border:3px solid var(--gold);background:rgba(201,168,76,0.1);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--gold-light)}
+  .faculty-info{padding:20px}
+  .faculty-info h3{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--navy);margin-bottom:4px}
+  .faculty-info .role{font-size:0.82rem;color:var(--teal);font-weight:600;margin-bottom:8px}
+  .faculty-info .details{font-size:0.8rem;color:var(--text-muted);line-height:1.7}
+  .hod-badge{position:absolute;top:12px;right:12px;background:var(--gold);color:var(--navy);font-size:0.65rem;font-weight:700;padding:3px 8px;border-radius:10px;letter-spacing:0.5px;text-transform:uppercase}
+
+  /* TIMETABLE */
+  .tt-wrap{overflow-x:auto;border-radius:16px;border:1px solid var(--border);background:var(--white);box-shadow:var(--shadow)}
+  .tt-table{width:100%;border-collapse:collapse;min-width:700px}
+  .tt-table th{background:var(--navy);color:var(--white);padding:14px 16px;font-size:0.78rem;font-weight:600;letter-spacing:0.5px;text-align:center;border-right:1px solid rgba(255,255,255,0.08)}
+  .tt-table th:first-child{text-align:left;background:var(--navy-mid)}
+  .tt-table td{padding:12px 14px;font-size:0.83rem;text-align:center;border:1px solid var(--border);vertical-align:middle;transition:background 0.15s}
+  .tt-table td:first-child{font-weight:600;color:var(--navy);text-align:left;background:var(--cream);border-right:2px solid var(--border)}
+  .tt-table tr:hover td{background:rgba(201,168,76,0.04)}
+  .lunch-cell{background:linear-gradient(135deg,rgba(201,168,76,0.08),rgba(201,168,76,0.12)) !important;color:var(--gold-dark);font-weight:600;font-size:0.78rem}
+  .lab-cell{background:rgba(26,140,122,0.06) !important;color:var(--teal);font-weight:600}
+  .subject-pill{display:inline-block;padding:3px 10px;border-radius:10px;font-size:0.78rem;font-weight:500}
+  .s-java{background:#FFF3E0;color:#E65100}
+  .s-dbms{background:#E8EAF6;color:#283593}
+  .s-math{background:#E8F5E9;color:#2E7D32}
+  .s-web{background:#FCE4EC;color:#880E4F}
+  .s-lib{background:#F3E5F5;color:#6A1B9A}
+
+  /* CONTACT */
+  .contact-wrap{display:grid;grid-template-columns:1fr 1.5fr;gap:40px;align-items:start}
+  .contact-info{background:var(--navy);border-radius:16px;padding:32px;color:var(--white)}
+  .contact-info h3{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--gold-light);margin-bottom:20px}
+  .contact-detail{display:flex;gap:14px;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,0.08)}
+  .contact-detail:last-of-type{border-bottom:none;margin-bottom:0;padding-bottom:0}
+  .contact-icon{width:40px;height:40px;min-width:40px;border-radius:10px;background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.3);display:flex;align-items:center;justify-content:center;font-size:16px}
+  .contact-text span{display:block;font-size:0.75rem;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px}
+  .contact-text p{font-size:0.88rem;color:rgba(255,255,255,0.85);line-height:1.5}
+  .form-card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:32px}
+  .form-card h3{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--navy);margin-bottom:24px}
+  .form-group{margin-bottom:18px}
+  .form-group label{display:block;font-size:0.8rem;font-weight:600;color:var(--navy);letter-spacing:0.3px;margin-bottom:7px}
+  .form-group input,.form-group select,.form-group textarea{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:0.88rem;color:var(--text-dark);background:var(--cream);transition:border-color 0.2s,box-shadow 0.2s;outline:none}
+  .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,0.12);background:var(--white)}
+  .form-group textarea{resize:vertical;min-height:110px}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .submit-btn{width:100%;background:linear-gradient(135deg,var(--navy),var(--navy-light));color:var(--white);border:none;padding:14px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:0.9rem;font-weight:600;cursor:pointer;transition:all 0.2s;letter-spacing:0.3px}
+  .submit-btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+  .success-msg{display:none;background:#F0FDF4;border:1px solid #BBF7D0;border-radius:8px;padding:14px 18px;color:#166534;font-size:0.88rem;font-weight:500;margin-top:14px;text-align:center}
+  .success-msg.show{display:block}
+
+  /* COURSES */
+  .course-category{margin-bottom:40px}
+  .cat-label{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+  .cat-label::after{content:'';flex:1;height:1px;background:var(--border)}
+  .cat-label span:first-child{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--navy);white-space:nowrap}
+  .cat-tag{background:var(--navy);color:var(--gold-light);font-size:0.7rem;font-weight:600;padding:3px 10px;border-radius:10px;text-transform:uppercase;letter-spacing:0.5px;white-space:nowrap}
+  .course-row{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;transition:all 0.2s;cursor:default}
+  .course-row:hover{border-color:var(--gold);box-shadow:0 4px 16px rgba(201,168,76,0.1);transform:translateX(4px)}
+  .course-left{display:flex;align-items:center;gap:14px}
+  .course-num{width:36px;height:36px;min-width:36px;border-radius:8px;background:linear-gradient(135deg,var(--navy),var(--navy-light));display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;color:var(--gold-light)}
+  .course-name{font-weight:600;color:var(--navy);font-size:0.95rem}
+  .course-dur{font-size:0.78rem;color:var(--text-muted);margin-top:2px}
+  .course-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
+  .seats-badge{font-size:0.75rem;background:var(--cream-dark);border:1px solid var(--border);color:var(--text-dark);padding:4px 10px;border-radius:6px;font-weight:500;white-space:nowrap}
+
+  /* FOOTER */
+  footer{background:var(--navy);padding:40px 2rem 24px;margin-top:0;border-top:2px solid var(--gold)}
+  .footer-inner{max-width:1100px;margin:0 auto}
+  .footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:32px;margin-bottom:32px}
+  .footer-col h4{font-family:'Playfair Display',serif;font-size:1rem;color:var(--gold-light);margin-bottom:14px}
+  .footer-col p,.footer-col a{font-size:0.83rem;color:rgba(255,255,255,0.55);line-height:1.8;text-decoration:none;display:block;cursor:pointer}
+  .footer-col a:hover{color:var(--gold-light)}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,0.08);padding-top:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .footer-bottom p{font-size:0.78rem;color:rgba(255,255,255,0.3)}
+  .footer-logo{font-family:'Playfair Display',serif;font-size:0.95rem;font-weight:700;color:var(--gold-light)}
+
+  /* LEGEND PILLS */
+  .legend-wrap{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .legend-label{font-size:0.78rem;color:var(--text-muted);font-weight:600;letter-spacing:0.5px}
+
+  @media(max-width:700px){
+    .hero-inner{grid-template-columns:1fr}
+    .hero-stats{display:none}
+    .contact-wrap{grid-template-columns:1fr}
+    .form-row{grid-template-columns:1fr}
+    .hero h1{font-size:2.2rem}
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ NAVIGATION ═══════════════ -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <div class="emblem">PC</div>
+      <span>Prince College</span>
+    </div>
+    <div class="nav-links">
+      <a onclick="showPage('home')" class="active" id="nav-home">Home</a>
+      <a onclick="showPage('faculty')" id="nav-faculty">Faculty</a>
+      <a onclick="showPage('courses')" id="nav-courses">Courses</a>
+      <a onclick="showPage('timetable')" id="nav-timetable">Timetable</a>
+      <a onclick="showPage('contact')" id="nav-contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════ HOME PAGE ═══════════════ -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge"><span>⭐ Est. 1998 · NAAC Accredited</span></div>
+        <h1>Department of<br><em>Computer Science</em></h1>
+        <p>Shaping tomorrow's tech leaders through rigorous academics, cutting-edge research, and industry-aligned curriculum at Prince College, Chennai.</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="showPage('courses')">Explore Courses</button>
+          <button class="btn-outline" onclick="showPage('contact')">Enquire Now</button>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><span class="stat-num">500+</span><span class="stat-label">Students Enrolled</span></div>
+        <div class="stat-item"><span class="stat-num">96%</span><span class="stat-label">Placement Rate</span></div>
+        <div class="stat-item"><span class="stat-num">25+</span><span class="stat-label">Years of Excellence</span></div>
+        <div class="stat-item"><span class="stat-num">12</span><span class="stat-label">Expert Faculty</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-tag">What We Offer</div>
+      <div class="section-title">World-Class Programs in Computing</div>
+      <div class="divider"></div>
+    </div>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon">🎓</div>
+        <h3>B.Sc Computer Science</h3>
+        <p>A 3-year undergraduate program covering programming, algorithms, databases, networking, and modern software development practices.</p>
+        <span class="card-badge badge-ug">UG · 3 Years · 60 Seats</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">💻</div>
+        <h3>Bachelor of Computer Applications</h3>
+        <p>Designed for students aiming at software development careers, covering full-stack development, mobile apps, and enterprise systems.</p>
+        <span class="card-badge badge-ug">UG · 3 Years · 60 Seats</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔬</div>
+        <h3>M.Sc Computer Science</h3>
+        <p>Advanced 2-year postgraduate program focusing on AI, Machine Learning, Cloud Computing, and research-oriented projects.</p>
+        <span class="card-badge badge-pg">PG · 2 Years · 30 Seats</span>
+      </div>
+    </div>
+
+    <div style="margin-top:60px">
+      <div class="section-header">
+        <div class="section-tag">Why Choose Us</div>
+        <div class="section-title">Excellence in Every Dimension</div>
+        <div class="divider"></div>
+      </div>
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-icon">🏆</div>
+          <h3>Award-Winning Faculty</h3>
+          <p>Learn from PhD-qualified professors with decades of industry and research experience in computing and technology.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🖥️</div>
+          <h3>State-of-Art Labs</h3>
+          <p>Access 200+ modern workstations, cloud computing infrastructure, and dedicated AI/ML research labs.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🤝</div>
+          <h3>Industry Partnerships</h3>
+          <p>Tie-ups with TCS, Infosys, Wipro, and 40+ leading tech companies for internships and placement drives.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ FACULTY PAGE ═══════════════ -->
+<div class="page" id="page-faculty">
+  <div class="page-hero">
+    <div class="breadcrumb"><span>Home</span>&nbsp;/&nbsp;Faculty</div>
+    <h2>Our Distinguished Faculty</h2>
+    <p>Meet the academic minds shaping the future of technology at Prince College</p>
+  </div>
+  <div class="section">
+    <div class="faculty-grid">
+      <div class="faculty-card">
+        <div class="faculty-photo">
+          <div class="faculty-avatar">RK</div>
+          <div class="hod-badge">HOD</div>
+        </div>
+        <div class="faculty-info">
+          <h3>Dr. R. Kumar</h3>
+          <div class="role">Head of Department</div>
+          <div class="details">
+            Ph.D – Computer Science (IIT Madras)<br>
+            20+ Years Experience<br>
+            Specialisation: AI &amp; Machine Learning<br>
+            Publications: 45+ Research Papers
+          </div>
+        </div>
+      </div>
+      <div class="faculty-card">
+        <div class="faculty-photo">
+          <div class="faculty-avatar">SP</div>
+        </div>
+        <div class="faculty-info">
+          <h3>Ms. S. Priya</h3>
+          <div class="role">Assistant Professor</div>
+          <div class="details">
+            M.Phil – Computer Science<br>
+            8 Years Experience<br>
+            Specialisation: Web Technologies<br>
+            Courses: Web Development, DBMS
+          </div>
+        </div>
+      </div>
+      <div class="faculty-card">
+        <div class="faculty-photo">
+          <div class="faculty-avatar">MV</div>
+        </div>
+        <div class="faculty-info">
+          <h3>Dr. M. Venkatesan</h3>
+          <div class="role">Associate Professor</div>
+          <div class="details">
+            Ph.D – Data Engineering<br>
+            15 Years Experience<br>
+            Specialisation: Cloud &amp; Big Data<br>
+            Publications: 22 Research Papers
+          </div>
+        </div>
+      </div>
+      <div class="faculty-card">
+        <div class="faculty-photo">
+          <div class="faculty-avatar">AL</div>
+        </div>
+        <div class="faculty-info">
+          <h3>Ms. A. Lakshmi</h3>
+          <div class="role">Assistant Professor</div>
+          <div class="details">
+            M.E – Software Engineering<br>
+            6 Years Experience<br>
+            Specialisation: Java &amp; OOP<br>
+            Courses: Java, Data Structures
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ COURSES PAGE ═══════════════ -->
+<div class="page" id="page-courses">
+  <div class="page-hero">
+    <div class="breadcrumb"><span>Home</span>&nbsp;/&nbsp;Courses</div>
+    <h2>Academic Programmes</h2>
+    <p>Comprehensive computing programs designed for a digital-first world</p>
+  </div>
+  <div class="section">
+    <div class="course-category">
+      <div class="cat-label">
+        <span>Undergraduate Programmes</span>
+        <span class="cat-tag">UG</span>
+      </div>
+      <div class="course-row">
+        <div class="course-left">
+          <div class="course-num">01</div>
+          <div>
+            <div class="course-name">B.Sc Computer Science</div>
+            <div class="course-dur">3 Years · 6 Semesters · Full-Time</div>
+          </div>
+        </div>
+        <div class="course-right">
+          <span class="seats-badge">60 Seats</span>
+          <span class="card-badge badge-ug">UG</span>
+        </div>
+      </div>
+      <div class="course-row">
+        <div class="course-left">
+          <div class="course-num">02</div>
+          <div>
+            <div class="course-name">Bachelor of Computer Applications (BCA)</div>
+            <div class="course-dur">3 Years · 6 Semesters · Full-Time</div>
+          </div>
+        </div>
+        <div class="course-right">
+          <span class="seats-badge">60 Seats</span>
+          <span class="card-badge badge-ug">UG</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-category">
+      <div class="cat-label">
+        <span>Postgraduate Programmes</span>
+        <span class="cat-tag">PG</span>
+      </div>
+      <div class="course-row">
+        <div class="course-left">
+          <div class="course-num">03</div>
+          <div>
+            <div class="course-name">M.Sc Computer Science</div>
+            <div class="course-dur">2 Years · 4 Semesters · Full-Time</div>
+          </div>
+        </div>
+        <div class="course-right">
+          <span class="seats-badge">30 Seats</span>
+          <span class="card-badge badge-pg">PG</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-header" style="margin-top:40px">
+      <div class="section-tag">Curriculum Highlights</div>
+      <div class="section-title">Key Subjects Across Programs</div>
+      <div class="divider"></div>
+    </div>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon">⚙️</div>
+        <h3>Core Programming</h3>
+        <p>Java, Python, C++, Data Structures &amp; Algorithms — the foundation of all our programmes.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🗄️</div>
+        <h3>Database Systems</h3>
+        <p>MySQL, Oracle, MongoDB and advanced database design with real-world project integration.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌐</div>
+        <h3>Web Technologies</h3>
+        <p>HTML, CSS, JavaScript, React, Node.js — building modern responsive applications end-to-end.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🤖</div>
+        <h3>AI &amp; Machine Learning</h3>
+        <p>TensorFlow, Scikit-learn, NLP, Computer Vision — exclusively for PG &amp; final-year UG students.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ TIMETABLE PAGE ═══════════════ -->
+<div class="page" id="page-timetable">
+  <div class="page-hero">
+    <div class="breadcrumb"><span>Home</span>&nbsp;/&nbsp;Timetable</div>
+    <h2>Class Timetable</h2>
+    <p>III Year Computer Science — Academic Year 2025–26</p>
+  </div>
+  <div class="section">
+    <div class="tt-wrap">
+      <table class="tt-table">
+        <tr>
+          <th>Day</th>
+          <th>9:00–10:00</th>
+          <th>10:00–11:00</th>
+          <th>11:00–12:00</th>
+          <th colspan="2">12:00–2:00</th>
+          <th>2:00–3:00</th>
+          <th>3:00–4:00</th>
+        </tr>
+        <tr>
+          <td>Monday</td>
+          <td><span class="subject-pill s-java">Java</span></td>
+          <td><span class="subject-pill s-dbms">DBMS</span></td>
+          <td><span class="subject-pill s-math">Maths</span></td>
+          <td colspan="2" class="lunch-cell">🍱 Lunch Break</td>
+          <td><span class="subject-pill s-web">Web Technology</span></td>
+          <td><span class="subject-pill s-lib">Library</span></td>
+        </tr>
+        <tr>
+          <td>Tuesday</td>
+          <td rowspan="2" class="lab-cell">💻 Programming Lab</td>
+          <td rowspan="2" class="lab-cell">💻 Programming Lab</td>
+          <td><span class="subject-pill s-java">Java</span></td>
+          <td colspan="2" class="lunch-cell">🍱 Lunch Break</td>
+          <td><span class="subject-pill s-dbms">DBMS</span></td>
+          <td><span class="subject-pill s-math">Maths</span></td>
+        </tr>
+        <tr>
+          <td>Wednesday</td>
+          <td><span class="subject-pill s-web">Web Technology</span></td>
+          <td colspan="2" class="lunch-cell">🍱 Lunch Break</td>
+          <td><span class="subject-pill s-java">Java</span></td>
+          <td><span class="subject-pill s-dbms">DBMS</span></td>
+        </tr>
+        <tr>
+          <td>Thursday</td>
+          <td><span class="subject-pill s-math">Maths</span></td>
+          <td><span class="subject-pill s-web">Web Technology</span></td>
+          <td><span class="subject-pill s-java">Java</span></td>
+          <td colspan="2" class="lunch-cell">🍱 Lunch Break</td>
+          <td class="lab-cell">💻 DBMS Lab</td>
+          <td class="lab-cell">💻 DBMS Lab</td>
+        </tr>
+        <tr>
+          <td>Friday</td>
+          <td><span class="subject-pill s-dbms">DBMS</span></td>
+          <td><span class="subject-pill s-math">Maths</span></td>
+          <td><span class="subject-pill s-web">Web Technology</span></td>
+          <td colspan="2" class="lunch-cell">🍱 Lunch Break</td>
+          <td><span class="subject-pill s-java">Java</span></td>
+          <td><span class="subject-pill s-lib">Sports / Free</span></td>
+        </tr>
+      </table>
+    </div>
+    <div class="legend-wrap">
+      <span class="legend-label">LEGEND:</span>
+      <span class="subject-pill s-java">Java</span>
+      <span class="subject-pill s-dbms">DBMS</span>
+      <span class="subject-pill s-math">Maths</span>
+      <span class="subject-pill s-web">Web Technology</span>
+      <span class="subject-pill s-lib">Library / Free</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ CONTACT PAGE ═══════════════ -->
+<div class="page" id="page-contact">
+  <div class="page-hero">
+    <div class="breadcrumb"><span>Home</span>&nbsp;/&nbsp;Contact</div>
+    <h2>Contact &amp; Enquiry</h2>
+    <p>Reach out to us — we're happy to answer any questions about admissions or programmes</p>
+  </div>
+  <div class="section">
+    <div class="contact-wrap">
+      <div class="contact-info">
+        <h3>Get In Touch</h3>
+        <div class="contact-detail">
+          <div class="contact-icon">📍</div>
+          <div class="contact-text">
+            <span>Address</span>
+            <p>Prince College, CS Department<br>Anna Salai, Chennai – 600002<br>Tamil Nadu, India</p>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">📞</div>
+          <div class="contact-text">
+            <span>Phone</span>
+            <p>+91 98765 43210<br>+91 44 2345 6789</p>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">✉️</div>
+          <div class="contact-text">
+            <span>Email</span>
+            <p>csdepartment@princecollege.edu<br>admissions@princecollege.edu</p>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">🕘</div>
+          <div class="contact-text">
+            <span>Office Hours</span>
+            <p>Monday – Friday<br>9:00 AM to 5:00 PM</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h3>Send Us an Enquiry</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" id="fname" placeholder="e.g. Arjun Sharma">
+          </div>
+          <div class="form-group">
+            <label>Email Address *</label>
+            <input type="email" id="femail" placeholder="you@example.com">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="+91 XXXXX XXXXX">
+          </div>
+          <div class="form-group">
+            <label>Course Interested In *</label>
+            <select id="fcourse">
+              <option value="">Select a programme…</option>
+              <option>B.Sc Computer Science</option>
+              <option>BCA</option>
+              <option>M.Sc Computer Science</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Your Message *</label>
+          <textarea id="fmsg" placeholder="Tell us what you'd like to know about admissions, fees, scholarships, or any other queries…"></textarea>
+        </div>
+        <button class="submit-btn" onclick="handleSubmit()">Submit Enquiry →</button>
+        <div class="success-msg" id="success-msg">✅ Thank you! Your enquiry has been received. Our team will contact you within 24 hours.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Prince College</h4>
+        <p>Department of Computer Science<br>Nurturing innovators and technology leaders since 1998.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a onclick="showPage('home')">Home</a>
+        <a onclick="showPage('faculty')">Faculty</a>
+        <a onclick="showPage('courses')">Courses Offered</a>
+        <a onclick="showPage('timetable')">Class Timetable</a>
+        <a onclick="showPage('contact')">Contact Us</a>
+      </div>
+      <div class="footer-col">
+        <h4>Programmes</h4>
+        <a>B.Sc Computer Science</a>
+        <a>BCA</a>
+        <a>M.Sc Computer Science</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p>csdepartment@princecollege.edu</p>
+        <p>+91 98765 43210</p>
+        <p>Anna Salai, Chennai – 600002</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-logo">Prince College — CS Department</div>
+      <p>© 2025 Prince College. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function showPage(name) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    document.getElementById('page-' + name).classList.add('active');
+    document.getElementById('nav-' + name).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function handleSubmit() {
+    var n = document.getElementById('fname').value.trim();
+    var e = document.getElementById('femail').value.trim();
+    var c = document.getElementById('fcourse').value;
+    var m = document.getElementById('fmsg').value.trim();
+    if (!n || !e || !c || !m) {
+      alert('Please fill in all required fields marked with *');
+      return;
+    }
+    document.getElementById('success-msg').classList.add('show');
+    document.getElementById('fname').value = '';
+    document.getElementById('femail').value = '';
+    document.getElementById('fcourse').value = '';
+    document.getElementById('fmsg').value = '';
+  }
+</script>
+</body>
+</html>
